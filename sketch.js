@@ -20,6 +20,9 @@ let playerImg, bgImg;
 let jumpSfx, musicSfx;
 let musicStarted = false;
 
+// --- DEBUG PANEL ---
+let debugPanelOpen = false;
+
 let playerAnis = {
   idle: { row: 0, frames: 4, frameDelay: 10 },
   run: { row: 1, frames: 4, frameDelay: 3 },
@@ -154,6 +157,11 @@ function startMusicIfNeeded() {
 
 function keyPressed() {
   startMusicIfNeeded();
+  
+  // Toggle debug panel with backtick key
+  if (key === '`') {
+    debugPanelOpen = !debugPanelOpen;
+  }
 }
 
 function mousePressed() {
@@ -163,6 +171,41 @@ function mousePressed() {
 function touchStarted() {
   startMusicIfNeeded();
   return false;
+}
+
+function drawDebugPanel() {
+  camera.off();
+  
+  if (debugPanelOpen) {
+    // Dark semi-transparent overlay
+    fill(0, 0, 0, 180);
+    rect(8, 8, 300, 150);
+    
+    // Title
+    fill(255, 255, 0); // yellow
+    textSize(14);
+    textAlign(LEFT, TOP);
+    text("DEBUG PANEL", 16, 16);
+    
+    // Divider line
+    stroke(100, 100, 100);
+    line(16, 36, 292, 36);
+    noStroke();
+    
+    // Footer
+    fill(150, 150, 150); // faint gray
+    textSize(10);
+    textAlign(LEFT, TOP);
+    text("press ` to close", 16, 138);
+  } else {
+    // Show hint in top-left corner
+    fill(150, 150, 150, 100); // faint
+    textSize(10);
+    textAlign(LEFT, TOP);
+    text("` debug", 8, 8);
+  }
+  
+  camera.on();
 }
 
 function draw() {
@@ -221,4 +264,7 @@ function draw() {
 
   // --- KEEP IN VIEW ---
   player.pos.x = constrain(player.pos.x, FRAME_W / 2, VIEWW - FRAME_W / 2);
+
+  // --- DEBUG PANEL ---
+  drawDebugPanel();
 }
