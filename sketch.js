@@ -22,6 +22,7 @@ let musicStarted = false;
 
 // --- DEBUG PANEL ---
 let debugPanelOpen = false;
+let moonGravity = false;
 
 let playerAnis = {
   idle: { row: 0, frames: 4, frameDelay: 10 },
@@ -157,10 +158,16 @@ function startMusicIfNeeded() {
 
 function keyPressed() {
   startMusicIfNeeded();
-  
+
   // Toggle debug panel with backtick key
-  if (key === '`') {
+  if (key === "`") {
     debugPanelOpen = !debugPanelOpen;
+  }
+
+  // Debug panel controls (only when panel is open)
+  if (debugPanelOpen && (key === "g" || key === "G")) {
+    moonGravity = !moonGravity;
+    world.gravity.y = moonGravity ? 1.6 : GRAVITY;
   }
 }
 
@@ -175,23 +182,38 @@ function touchStarted() {
 
 function drawDebugPanel() {
   camera.off();
-  
+
   if (debugPanelOpen) {
     // Dark semi-transparent overlay
     fill(0, 0, 0, 180);
     rect(8, 8, 300, 150);
-    
+
     // Title
     fill(255, 255, 0); // yellow
     textSize(14);
     textAlign(LEFT, TOP);
     text("DEBUG PANEL", 16, 16);
-    
+
     // Divider line
     stroke(100, 100, 100);
     line(16, 36, 292, 36);
     noStroke();
-    
+
+    // Moon gravity toggle
+    textSize(10);
+    textAlign(LEFT, TOP);
+    if (moonGravity) {
+      fill(80, 220, 80); // green when on
+      text("[G] Moon Gravity: ON", 16, 46);
+    } else {
+      fill(150, 150, 150); // grey when off
+      text("[G] Moon Gravity: OFF", 16, 46);
+    }
+
+    // Live gravity readout
+    fill(180, 180, 180);
+    text("gravity.y: " + world.gravity.y.toFixed(1), 16, 60);
+
     // Footer
     fill(150, 150, 150); // faint gray
     textSize(10);
@@ -204,7 +226,7 @@ function drawDebugPanel() {
     textAlign(LEFT, TOP);
     text("` debug", 8, 8);
   }
-  
+
   camera.on();
 }
 
