@@ -23,6 +23,7 @@ let musicStarted = false;
 // --- DEBUG PANEL ---
 let debugPanelOpen = false;
 let moonGravity = false;
+let showHitboxes = false;
 
 let playerAnis = {
   idle: { row: 0, frames: 4, frameDelay: 10 },
@@ -169,6 +170,12 @@ function keyPressed() {
     moonGravity = !moonGravity;
     world.gravity.y = moonGravity ? 1.6 : GRAVITY;
   }
+
+  if (debugPanelOpen && (key === "h" || key === "H")) {
+    showHitboxes = !showHitboxes;
+    player.debug = showHitboxes;
+    sensor.visible = showHitboxes;
+  }
 }
 
 function mousePressed() {
@@ -213,6 +220,28 @@ function drawDebugPanel() {
     // Live gravity readout
     fill(180, 180, 180);
     text("gravity.y: " + world.gravity.y.toFixed(1), 16, 60);
+
+    // Hitbox toggle
+    if (showHitboxes) {
+      fill(80, 160, 255); // blue when on
+      text("[H] Show Hitboxes: ON", 16, 74);
+    } else {
+      fill(150, 150, 150); // grey when off
+      text("[H] Show Hitboxes: OFF", 16, 74);
+    }
+
+    // Live player position and velocity
+    fill(180, 180, 180);
+    text(
+      "pos:  x=" + player.x.toFixed(1) + "  y=" + player.y.toFixed(1),
+      16,
+      88
+    );
+    text(
+      "vel:  x=" + player.vel.x.toFixed(2) + "  y=" + player.vel.y.toFixed(2),
+      16,
+      100
+    );
 
     // Footer
     fill(150, 150, 150); // faint gray
